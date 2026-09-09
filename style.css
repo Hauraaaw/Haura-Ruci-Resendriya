@@ -127,7 +127,6 @@ body{
     border-bottom: 3px solid var(--main-color);
 }
 
-/* Sembunyikan Home di navbar atas khusus Desktop */
 .navbar a.home-nav-item {
     display: none;
 }
@@ -611,7 +610,7 @@ span{
 .projects-container{
     display:grid;
     grid-template-columns: repeat(3, 1fr);
-    gap:2.5rem;
+    gap: 2.5rem;
 }
 .project-card{
     background: rgba(26, 26, 26, 0.85);
@@ -620,6 +619,7 @@ span{
     border-radius:2rem;
     overflow:hidden;
     transition:.35s;
+    margin-bottom: 0.5rem;
 }
 .project-card:hover{
     transform:translateY(-6px);
@@ -924,7 +924,7 @@ footer ul li{
     }
 }
 
-/* ================= RESPONSIVE DESIGN (ANDROID & MOBILE FRIENDLY) ================= */
+/* ================= RESPONSIVE DESIGN ================= */
 @media(max-width: 1200px) {
     .skills-container,
     .services-container, 
