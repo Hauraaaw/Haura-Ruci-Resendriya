@@ -1,11 +1,21 @@
+
+// ===========================
+// MOBILE MENU
+// ===========================
 let menuIcon = document.querySelector("#menu-icon");
 let navbar = document.querySelector(".navbar");
 
-menuIcon.onclick = () => {
-    menuIcon.classList.toggle("bx-x");
-    navbar.classList.toggle("active");
-};
+if (menuIcon && navbar) {
+    menuIcon.onclick = () => {
+        menuIcon.classList.toggle("bx-x");
+        navbar.classList.toggle("active");
+    };
+}
 
+
+// ===========================
+// ACTIVE NAVIGATION ON SCROLL
+// ===========================
 let sections = document.querySelectorAll("section");
 let navLinks = document.querySelectorAll("header nav a");
 
@@ -16,28 +26,40 @@ window.onscroll = () => {
         let height = sec.offsetHeight;
         let id = sec.getAttribute("id");
 
-        if(top >= offset && top < offset + height){
+        if (top >= offset && top < offset + height) {
             navLinks.forEach(link => {
                 link.classList.remove("active");
             });
 
-            let activeLink = document.querySelector('header nav a[href="#'+id+'"]');
-            if(activeLink){
+            let activeLink = document.querySelector(
+                'header nav a[href="#' + id + '"]'
+            );
+
+            if (activeLink) {
                 activeLink.classList.add("active");
             }
         }
     });
 
-    menuIcon.classList.remove("bx-x");
-    navbar.classList.remove("active");
+    if (menuIcon && navbar) {
+        menuIcon.classList.remove("bx-x");
+        navbar.classList.remove("active");
+    }
 };
 
-const typedSpans = document.querySelectorAll(".text-animation .typed-text");
+
+// ===========================
+// TYPING ANIMATION
+// ===========================
+const typedSpans = document.querySelectorAll(
+    ".text-animation .typed-text"
+);
+
 const wordsList = [
-    "Software Engineering Student", 
-    "Web Developer", 
-    "Frontend Developer", 
-    "Backend Developer", 
+    "Software Engineering Student",
+    "Web Developer",
+    "Frontend Developer",
+    "Backend Developer",
     "Database Developer"
 ];
 
@@ -48,7 +70,7 @@ typedSpans.forEach(span => {
 
     function type() {
         let currentWord = wordsList[wordIndex];
-        
+
         if (isDeleting) {
             span.textContent = currentWord.substring(0, charIndex - 1);
             charIndex--;
@@ -74,6 +96,10 @@ typedSpans.forEach(span => {
     type();
 });
 
+
+// ===========================
+// PROJECT FILTER
+// ===========================
 const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 
@@ -85,7 +111,10 @@ filterButtons.forEach(btn => {
         const filterValue = btn.dataset.filter;
 
         projectCards.forEach(card => {
-            if (filterValue === "all" || card.classList.contains(filterValue)) {
+            if (
+                filterValue === "all" ||
+                card.classList.contains(filterValue)
+            ) {
                 card.style.display = "block";
             } else {
                 card.style.display = "none";
@@ -94,26 +123,6 @@ filterButtons.forEach(btn => {
     });
 });
 
-// ===========================
-// VIEW ALL CERTIFICATES FUNCTION
-// ===========================
-const viewBtn = document.getElementById("viewMoreBtn");
-const certificatesContainer = document.querySelector(".certificates-container");
-
-if (viewBtn && certificatesContainer) {
-    viewBtn.addEventListener("click", () => {
-        certificatesContainer.classList.toggle("expanded");
-
-        if (certificatesContainer.classList.contains("expanded")) {
-            viewBtn.innerText = "View Less";
-        } else {
-            viewBtn.innerText = "View All Certificates";
-            document.getElementById("certificates").scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-    });
-}
 
 // ===========================
 // WHATSAPP CONTACT FORM
@@ -128,9 +137,14 @@ if (whatsappForm) {
         let subject = document.getElementById("subject").value;
         let message = document.getElementById("message").value;
 
-        let phoneNumber = "6281282346044"; 
+        let phoneNumber = "6281282346044";
 
-        let textString = `Halo Haura, saya ${name}.\nSubjek: ${subject}\n\nPesan:\n${message}`;
+        let textString = `Halo Haura, saya ${name}.
+Subjek: ${subject}
+
+Pesan:
+${message}`;
+
         let encodedText = encodeURIComponent(textString);
 
         let whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedText}`;
